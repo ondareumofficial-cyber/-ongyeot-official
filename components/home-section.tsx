@@ -1,0 +1,52 @@
+import { ExternalLink } from "@/components/external-link";
+import { OFFICIAL_SITE_URL, SLOGAN } from "@/lib/constants";
+
+const audiences = [
+  "로컬 클리닉과 병원",
+  "가게를 지키는 소상공인",
+  "혼자 운영하는 스튜디오",
+];
+
+export function HomeSection() {
+  return (
+    <section id="home" role="tabpanel" aria-labelledby="tab-home" className="tab-panel">
+      <p className="kicker">Company Builder</p>
+      <h1 className="mt-6 max-w-4xl text-balance text-[clamp(1.85rem,4.4vw,3.35rem)] font-medium leading-[1.35] tracking-tight">
+        {SLOGAN}
+      </h1>
+      <div className="mt-12 grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.7fr)] md:gap-16">
+        <div className="max-w-2xl space-y-6 text-[#374151]">
+          <p>
+            온곁그룹은 로컬 클리닉과 병원, 소상공인, 1인 스튜디오의 현장 문제를 AI와 자동화로 푸는 컴퍼니 빌더입니다.
+          </p>
+          <p>
+            거창한 약속 대신, 전화를 받지 못하는 진료 시간, 예약이 흩어지는 마감 전, 원장님이 직접 펼쳐 봐야 하는 기록처럼 구체적인 장면부터 봅니다. 그 곁에 남는 기술과, 그 기술로 성립하는 비즈니스를 만듭니다.
+          </p>
+        </div>
+        <div className="border-t border-[#e7e5e4] pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-10">
+          <p className="kicker">Field</p>
+          <ul className="mt-6 space-y-4">
+            {audiences.map((item) => (
+              <li key={item} className="text-[#111827]">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <article className="mt-20 border border-[#e7e5e4] px-6 py-10 md:px-10 md:py-12">
+        <p className="kicker">Core Project</p>
+        <h2 className="mt-5 text-2xl font-medium tracking-tight md:text-3xl">
+          온다름 AI 실장 (ONDAREUM)
+        </h2>
+        <p className="mt-5 max-w-2xl text-[#374151]">
+          병원과 매장이 문을 닫은 시간에도 응대가 끊기지 않도록, 현장의 문의와 예약을 정리하는 온곁그룹의 핵심 프로젝트입니다.
+        </p>
+        <div className="mt-8">
+          <ExternalLink href={OFFICIAL_SITE_URL}>공식 사이트</ExternalLink>
+        </div>
+      </article>
+    </section>
+  );
+}

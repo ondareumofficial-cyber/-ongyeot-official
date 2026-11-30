@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #111827;
+  --accent: #d97706;
+  --muted: #4b5563;
+  --line: #e7e5e4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ink: #111827;
+  --color-paper: #fafafa;
+  --font-sans: var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-display), "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #111827;
+  color: #fafafa;
+}
+
+:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  transform: translateY(-160%);
+  background: #fafafa;
+  color: #111827;
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #4b5563;
+}
+
+.tab-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+  color: #4b5563;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.tab-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: transparent;
+}
+
+html[data-tab="home"] .tab-link[href="#home"],
+html[data-tab="work"] .tab-link[href="#work"],
+html[data-tab="skill"] .tab-link[href="#skill"],
+html[data-tab="meet"] .tab-link[href="#meet"],
+html:not([data-tab]):not(:has(#work:target, #skill:target, #meet:target)) .tab-link[href="#home"],
+html:not([data-tab]):has(#home:target) .tab-link[href="#home"],
+html:not([data-tab]):has(#work:target) .tab-link[href="#work"],
+html:not([data-tab]):has(#skill:target) .tab-link[href="#skill"],
+html:not([data-tab]):has(#meet:target) .tab-link[href="#meet"] {
+  color: #111827;
+}
+
+html[data-tab="home"] .tab-link[href="#home"]::after,
+html[data-tab="work"] .tab-link[href="#work"]::after,
+html[data-tab="skill"] .tab-link[href="#skill"]::after,
+html[data-tab="meet"] .tab-link[href="#meet"]::after,
+html:not([data-tab]):not(:has(#work:target, #skill:target, #meet:target)) .tab-link[href="#home"]::after,
+html:not([data-tab]):has(#home:target) .tab-link[href="#home"]::after,
+html:not([data-tab]):has(#work:target) .tab-link[href="#work"]::after,
+html:not([data-tab]):has(#skill:target) .tab-link[href="#skill"]::after,
+html:not([data-tab]):has(#meet:target) .tab-link[href="#meet"]::after {
+  background: #d97706;
+}
+
+.tab-panel {
+  display: none;
+  scroll-margin-top: 8.5rem;
+}
+
+html[data-tab="home"] #home,
+html[data-tab="work"] #work,
+html[data-tab="skill"] #skill,
+html[data-tab="meet"] #meet {
+  display: block;
+  animation: panel-in 480ms ease;
+}
+
+html:not([data-tab]) #home,
+html:not([data-tab]) #home:target,
+html:not([data-tab]) #work:target,
+html:not([data-tab]) #skill:target,
+html:not([data-tab]) #meet:target {
+  display: block;
+}
+
+html:not([data-tab]):has(#work:target) #home,
+html:not([data-tab]):has(#skill:target) #home,
+html:not([data-tab]):has(#meet:target) #home {
+  display: none;
+}
+
+.field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #d6d3d1;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.8rem 0;
+  color: #111827;
+  font: inherit;
+}
+
+.field::placeholder {
+  color: #6b7280;
+}
+
+.field:focus {
+  outline: none;
+  border-bottom-color: #111827;
+}
+
+.field:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 4px;
+}
+
+.field[aria-invalid="true"] {
+  border-bottom-color: #9f1239;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-tab="home"] #home,
+  html[data-tab="work"] #work,
+  html[data-tab="skill"] #skill,
+  html[data-tab="meet"] #meet {
+    animation: none;
+  }
+}

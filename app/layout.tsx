@@ -1,0 +1,54 @@
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond } from "next/font/google";
+import localFont from "next/font/local";
+import Script from "next/script";
+import { SLOGAN } from "@/lib/constants";
+import "./globals.css";
+
+const pretendard = localFont({
+  src: [
+    { path: "./fonts/Pretendard-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Pretendard-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Pretendard-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-pretendard",
+  display: "swap",
+});
+
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "온곁그룹 ONGYEOT GROUP",
+  description: SLOGAN,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#111827",
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="ko"
+      className={`${pretendard.variable} ${display.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
+        <Script src="/tab-init.js" strategy="beforeInteractive" />
+        {children}
+      </body>
+    </html>
+  );
+}
