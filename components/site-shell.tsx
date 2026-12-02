@@ -7,6 +7,7 @@ import { SkillSection } from "@/components/skill-section";
 import { WorkSection } from "@/components/work-section";
 import { SLOGAN, TABS, isTabId, type TabId } from "@/lib/constants";
 import { markActiveTab } from "@/lib/active-tab";
+import { syncLogoBar, tabIndexFromId } from "@/lib/logo-bar";
 import { syncTabIndicator } from "@/lib/tab-indicator";
 
 function readHash(): TabId {
@@ -30,17 +31,23 @@ function serverTab(): TabId {
 export function SiteShell() {
   const tab = useSyncExternalStore(subscribeToHash, readHash, serverTab);
   const listRef = useRef<HTMLDivElement>(null);
+  const logoTrackRef = useRef<HTMLDivElement>(null);
+  const logoBarRef = useRef<HTMLSpanElement>(null);
   const indicatorReady = useRef(false);
 
   useLayoutEffect(() => {
     const active = readHash();
     markActiveTab(active);
     const list = listRef.current;
-    if (!list) {
-      return;
+    if (list) {
+      syncTabIndicator(list, active, indicatorReady.current);
+      indicatorReady.current = true;
     }
-    syncTabIndicator(list, active, indicatorReady.current);
-    indicatorReady.current = true;
+    const track = logoTrackRef.current;
+    const bar = logoBarRef.current;
+    if (track && bar) {
+      syncLogoBar(track, bar, tabIndexFromId(active));
+    }
   }, [tab]);
 
   useEffect(() => {
@@ -59,6 +66,42 @@ export function SiteShell() {
       observer.disconnect();
       window.removeEventListener("resize", snap);
       document.fonts?.removeEventListener("loadingdone", snap);
+    };
+  }, []);
+
+  useEffect(() => {
+    const track = logoTrackRef.current;
+    const bar = logoBarRef.current;
+    if (!track || !bar) {
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      syncLogoBar(track, bar, tabIndexFromId(readHash()));
+    };
+    const schedule = () => {
+      if (frame !== 0) {
+        return;
+      }
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(track);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    document.fonts?.addEventListener("loadingdone", schedule);
+    void document.fonts?.ready.then(update);
+    return () => {
+      if (frame !== 0) {
+        window.cancelAnimationFrame(frame);
+      }
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      document.fonts?.removeEventListener("loadingdone", schedule);
     };
   }, []);
 
@@ -108,10 +151,18 @@ export function SiteShell() {
         <div className="bg-[#111827] text-[#fafafa]">
           <div className="mx-auto flex max-w-6xl items-end justify-between gap-6 px-5 py-7 md:px-10 md:py-9">
             <div>
-              <p className="font-display text-[1.9rem] leading-none tracking-[0.18em] md:text-[2.2rem]">
-                ONGYEOT
-              </p>
-              <span className="mt-3 block h-px w-8 bg-[#d97706]" aria-hidden="true" />
+              <div className="inline-grid">
+                <p className="font-display text-[1.9rem] leading-none tracking-[0.18em] md:text-[2.2rem]">
+                  ONGYEOT
+                </p>
+                <div ref={logoTrackRef} className="relative mt-3 h-px">
+                  <span
+                    ref={logoBarRef}
+                    className="absolute top-0 left-0 h-px w-8 bg-[#d97706] transition-all duration-500 ease-out motion-reduce:transition-none"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
               <p className="mt-3 text-[0.68rem] tracking-[0.38em] text-[#d6d3d1]">GROUP</p>
             </div>
             <p className="pb-1 text-sm tracking-[0.16em]">온곁그룹</p>
