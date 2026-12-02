@@ -1,12 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { HomeSection } from "@/components/home-section";
 import { MeetSection } from "@/components/meet-section";
 import { SkillSection } from "@/components/skill-section";
 import { WorkSection } from "@/components/work-section";
 import { SLOGAN, TABS, isTabId, type TabId } from "@/lib/constants";
 import { markActiveTab } from "@/lib/active-tab";
+import { syncTabIndicator } from "@/lib/tab-indicator";
 
 function readHash(): TabId {
   const id = window.location.hash.replace(/^#/, "");
@@ -28,10 +29,38 @@ function serverTab(): TabId {
 
 export function SiteShell() {
   const tab = useSyncExternalStore(subscribeToHash, readHash, serverTab);
+  const listRef = useRef<HTMLDivElement>(null);
+  const indicatorReady = useRef(false);
 
   useLayoutEffect(() => {
-    markActiveTab(readHash());
+    const active = readHash();
+    markActiveTab(active);
+    const list = listRef.current;
+    if (!list) {
+      return;
+    }
+    syncTabIndicator(list, active, indicatorReady.current);
+    indicatorReady.current = true;
   }, [tab]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) {
+      return;
+    }
+    const snap = () => syncTabIndicator(list, readHash(), false);
+    const observer = new ResizeObserver(snap);
+    observer.observe(list);
+    list.querySelectorAll(".tab-label").forEach((node) => observer.observe(node));
+    window.addEventListener("resize", snap);
+    document.fonts?.addEventListener("loadingdone", snap);
+    void document.fonts?.ready.then(snap);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", snap);
+      document.fonts?.removeEventListener("loadingdone", snap);
+    };
+  }, []);
 
   function selectTab(id: TabId) {
     const nextHash = `#${id}`;
@@ -90,10 +119,11 @@ export function SiteShell() {
         </div>
         <div className="border-b border-[#e7e5e4] bg-[#fafafa]">
           <div
+            ref={listRef}
             role="tablist"
             aria-label="온곁그룹"
             aria-orientation="horizontal"
-            className="mx-auto flex max-w-6xl justify-between px-5 sm:justify-start sm:gap-12 md:px-10"
+            className="relative mx-auto flex max-w-6xl justify-between px-5 sm:justify-start sm:gap-12 md:px-10"
           >
             {TABS.map((item, index) => (
               <a
@@ -111,9 +141,10 @@ export function SiteShell() {
                 }}
                 onKeyDown={(event) => onTabKeyDown(event, index)}
               >
-                {item.label}
+                <span className="tab-label">{item.label}</span>
               </a>
             ))}
+            <span className="tab-indicator" aria-hidden="true" />
           </div>
         </div>
       </header>
@@ -124,10 +155,33 @@ export function SiteShell() {
         <MeetSection />
       </main>
       <footer className="border-t border-[#e7e5e4]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-10">
           <div>
             <p className="font-display text-2xl tracking-[0.16em]">ONGYEOT</p>
             <p className="mt-2 text-sm text-[#4b5563]">온곁그룹</p>
+            <address className="mt-6 space-y-3 text-sm not-italic">
+              <p className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
+                <span className="text-[#4b5563]">공식 이메일</span>
+                <a
+                  href="mailto:ongyeot.official@gmail.com"
+                  className="break-all text-[#111827] underline decoration-[#e7e5e4] underline-offset-4 hover:decoration-[#d97706]"
+                >
+                  ongyeot.official@gmail.com
+                </a>
+              </p>
+              <p className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
+                <span className="text-[#4b5563]">온다름 공식 인스타그램</span>
+                <a
+                  href="https://instagram.com/ondareum.official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#111827] underline decoration-[#e7e5e4] underline-offset-4 hover:decoration-[#d97706]"
+                >
+                  @ondareum.official
+                  <span className="sr-only"> 새 창에서 열림</span>
+                </a>
+              </p>
+            </address>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-[#4b5563]">{SLOGAN}</p>
         </div>

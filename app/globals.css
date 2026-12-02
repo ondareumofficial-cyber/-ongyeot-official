@@ -95,6 +95,32 @@ body {
   background: transparent;
 }
 
+.tab-label {
+  display: inline-block;
+}
+
+.tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  z-index: 1;
+  height: 1px;
+  width: 0;
+  background: #d97706;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(0);
+  transition: transform 300ms ease-out, width 300ms ease-out;
+}
+
+.tab-indicator[data-placed="1"] {
+  opacity: 1;
+}
+
+html[data-tab-indicator="on"] .tab-link::after {
+  content: none;
+}
+
 html[data-tab="home"] .tab-link[href="#home"],
 html[data-tab="work"] .tab-link[href="#work"],
 html[data-tab="skill"] .tab-link[href="#skill"],
@@ -200,5 +226,9 @@ html:not([data-tab]):has(#meet:target) #home {
   html[data-tab="skill"] #skill,
   html[data-tab="meet"] #meet {
     animation: none;
+  }
+
+  .tab-indicator {
+    transition: none;
   }
 }
