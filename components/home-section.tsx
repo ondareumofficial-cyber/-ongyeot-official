@@ -1,11 +1,6 @@
 import { ExternalLink } from "@/components/external-link";
+import { FieldCards } from "@/components/field-cards";
 import { OFFICIAL_SITE_URL, SLOGAN } from "@/lib/constants";
-
-const audiences = [
-  "로컬 클리닉과 병원",
-  "가게를 지키는 소상공인",
-  "혼자 운영하는 스튜디오",
-];
 
 export function HomeSection() {
   return (
@@ -25,13 +20,7 @@ export function HomeSection() {
         </div>
         <div className="border-t border-[#e7e5e4] pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-10">
           <p className="kicker">Field</p>
-          <ul className="mt-6 space-y-4">
-            {audiences.map((item) => (
-              <li key={item} className="text-[#111827]">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <FieldCards />
         </div>
       </div>
 

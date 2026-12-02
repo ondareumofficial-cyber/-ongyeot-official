@@ -8,6 +8,7 @@ import { WorkSection } from "@/components/work-section";
 import { SLOGAN, TABS, isTabId, type TabId } from "@/lib/constants";
 import { markActiveTab } from "@/lib/active-tab";
 import { syncLogoBar, tabIndexFromId } from "@/lib/logo-bar";
+import { switchTab } from "@/lib/switch-tab";
 import { syncTabIndicator } from "@/lib/tab-indicator";
 
 function readHash(): TabId {
@@ -106,15 +107,7 @@ export function SiteShell() {
   }, []);
 
   function selectTab(id: TabId) {
-    const nextHash = `#${id}`;
-    if (window.location.hash !== nextHash) {
-      const nextUrl = `${window.location.pathname}${window.location.search}${nextHash}`;
-      window.history.pushState(null, "", nextUrl);
-    }
-    markActiveTab(id);
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    switchTab(id);
   }
 
   function onTabKeyDown(event: React.KeyboardEvent<HTMLAnchorElement>, index: number) {
