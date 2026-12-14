@@ -37,7 +37,7 @@ const validInput = {
   organization: "  온곁스튜디오  ",
   message: "  제휴 논의를 요청합니다.  ",
   meetDate: "2026-12-15",
-  meetTime: "14",
+  meetTime: "16",
 };
 
 function assess(raw: unknown, key = "203.0.113.10", store = createThrottleStore()) {
@@ -63,7 +63,7 @@ describe("validateMeeting", () => {
       assert.equal(result.data.organization, "온곁스튜디오");
       assert.equal(result.data.message, "제휴 논의를 요청합니다.");
       assert.equal(result.data.meetDate, "2026-12-15");
-      assert.equal(result.data.meetTime, "14");
+      assert.equal(result.data.meetTime, "16");
     }
   });
 
@@ -93,7 +93,7 @@ describe("validateMeeting", () => {
         organization: "   ",
         message: "",
         meetDate: "2026-11-29",
-        meetTime: "11",
+        meetTime: "09",
       },
       NOW,
     );
@@ -107,10 +107,7 @@ describe("validateMeeting", () => {
       assert.equal(result.fieldErrors.organization, "소속을 입력해 주세요.");
       assert.equal(result.fieldErrors.message, "문의내용을 입력해 주세요.");
       assert.equal(result.fieldErrors.meetDate, "지난 날짜는 선택할 수 없습니다.");
-      assert.equal(
-        result.fieldErrors.meetTime,
-        "오전 10시, 오후 2시, 오후 4시 중에서 선택해 주세요.",
-      );
+      assert.equal(result.fieldErrors.meetTime, "선택할 수 없는 시간입니다.");
     }
   });
 
@@ -131,10 +128,26 @@ describe("validateMeeting", () => {
     }
   });
 
-  it("allows today in Seoul and the three slots only", () => {
-    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-11-30", meetTime: "10" }, NOW).ok, true);
+  it("allows today in Seoul and only the slots for that weekday", () => {
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-11-30", meetTime: "16" }, NOW).ok, true);
     assert.equal(validateMeeting({ ...validInput, meetDate: "2026-11-29" }, NOW).ok, false);
-    assert.equal(validateMeeting({ ...validInput, meetTime: "16" }, NOW).ok, true);
+    const weekdayMorning = validateMeeting(
+      { ...validInput, meetDate: "2026-12-15", meetTime: "10" },
+      NOW,
+    );
+    assert.equal(weekdayMorning.ok, false);
+    if (!weekdayMorning.ok) {
+      assert.equal(
+        weekdayMorning.fieldErrors.meetTime,
+        "평일에는 오후 4시, 5시, 6시, 7시, 8시 중에서 선택해 주세요.",
+      );
+    }
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-13", meetTime: "10" }, NOW).ok, true);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-13", meetTime: "13" }, NOW).ok, true);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-13", meetTime: "12" }, NOW).ok, false);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-12", meetTime: "11" }, NOW).ok, true);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-14", meetTime: "20" }, NOW).ok, true);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-14", meetTime: "10" }, NOW).ok, false);
     assert.equal(validateMeeting({ ...validInput, meetTime: "09" }, NOW).ok, false);
   });
 });
@@ -230,7 +243,7 @@ describe("payload", () => {
         ownerName: "TEST - 온곁 확인",
         phone: "010-1234-5678",
         category: "온곁그룹 미팅·제휴 | 제휴 논의를 요청합니다.",
-        meetDate: "2026-12-15 14:00",
+        meetDate: "2026-12-15 16:00",
         submittedAt: "2026-11-30T03:00:00.000Z",
       },
     );
@@ -271,7 +284,7 @@ describe("postAgencyInquiry", () => {
     ownerName: "TEST - 온곁 확인",
     phone: "010-1234-5678",
     category: "온곁그룹 미팅·제휴 | 확인",
-    meetDate: "2026-12-15 14:00",
+    meetDate: "2026-12-15 16:00",
     submittedAt: "2026-11-30T03:00:00.000Z",
   };
 

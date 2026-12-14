@@ -31,6 +31,33 @@ export function isMeetDateAllowed(value: string, now: Date = new Date()): boolea
   return isRealCalendarDate(value) && value >= todayInSeoul(now);
 }
 
+/** Weekday of a Seoul calendar date. 0 is Sunday. */
+export function seoulWeekday(isoDate: string): number | null {
+  if (!isRealCalendarDate(isoDate)) {
+    return null;
+  }
+  const instant = new Date(`${isoDate}T12:00:00+09:00`);
+  const label = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul",
+    weekday: "short",
+  }).format(instant);
+  const weekdays: Record<string, number> = {
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6,
+  };
+  return weekdays[label] ?? null;
+}
+
+export function isWeekendInSeoul(isoDate: string): boolean {
+  const weekday = seoulWeekday(isoDate);
+  return weekday === 0 || weekday === 6;
+}
+
 export function addMonths(
   year: number,
   monthIndex: number,

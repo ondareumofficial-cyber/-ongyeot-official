@@ -1,10 +1,14 @@
 import {
   LENGTH_MESSAGE,
   MAX_FIELD_LENGTH,
+  UNKNOWN_SLOT_MESSAGE,
+  WEEKDAY_SLOT_MESSAGE,
+  WEEKEND_SLOT_MESSAGE,
   isMeetHour,
+  isSlotOpenOnDate,
   type MeetHour,
 } from "./constants";
-import { isMeetDateAllowed, isRealCalendarDate } from "./dates";
+import { isMeetDateAllowed, isRealCalendarDate, isWeekendInSeoul } from "./dates";
 import { stripUnsafe } from "./sanitize";
 
 export type MeetingInput = {
@@ -132,7 +136,13 @@ export function validateMeeting(
   if (meetTime.length === 0) {
     fieldErrors.meetTime = "시간을 선택해 주세요.";
   } else if (!isMeetHour(meetTime)) {
-    fieldErrors.meetTime = "오전 10시, 오후 2시, 오후 4시 중에서 선택해 주세요.";
+    fieldErrors.meetTime = UNKNOWN_SLOT_MESSAGE;
+  } else if (!isRealCalendarDate(meetDate)) {
+    fieldErrors.meetTime = "날짜를 먼저 선택해 주세요.";
+  } else if (!isSlotOpenOnDate(meetDate, meetTime)) {
+    fieldErrors.meetTime = isWeekendInSeoul(meetDate)
+      ? WEEKEND_SLOT_MESSAGE
+      : WEEKDAY_SLOT_MESSAGE;
   } else {
     slot = meetTime;
   }

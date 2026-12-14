@@ -1,6 +1,6 @@
 import { ExternalLink } from "@/components/external-link";
 import { FieldCards } from "@/components/field-cards";
-import { OFFICIAL_SITE_URL, SLOGAN } from "@/lib/constants";
+import { GYEOTEON_URL, OFFICIAL_SITE_URL, SLOGAN } from "@/lib/constants";
 
 export function HomeSection() {
   return (
@@ -24,18 +24,33 @@ export function HomeSection() {
         </div>
       </div>
 
-      <article className="mt-20 border border-[#e7e5e4] px-6 py-10 md:px-10 md:py-12">
-        <p className="kicker">Core Project</p>
-        <h2 className="mt-5 text-2xl font-medium tracking-tight md:text-3xl">
-          온다름 AI 실장 (ONDAREUM)
-        </h2>
-        <p className="mt-5 max-w-2xl text-[#374151]">
-          병원과 매장이 문을 닫은 시간에도 응대가 끊기지 않도록, 현장의 문의와 예약을 정리하는 온곁그룹의 핵심 프로젝트입니다.
-        </p>
-        <div className="mt-8">
-          <ExternalLink href={OFFICIAL_SITE_URL}>공식 사이트</ExternalLink>
-        </div>
-      </article>
+      <div className="mt-20 space-y-6">
+        <article className="border border-[#e7e5e4] px-6 py-10 md:px-10 md:py-12">
+          <p className="kicker">Core Project</p>
+          <p className="mt-6 text-4xl font-medium leading-none tracking-tight">01</p>
+          <h2 className="mt-5 text-2xl font-medium tracking-tight md:text-3xl">
+            온다름 AI 실장 (ONDAREUM)
+          </h2>
+          <p className="mt-5 max-w-2xl text-[#374151]">
+            병원과 매장이 문을 닫은 시간에도 응대가 끊기지 않도록, 현장의 문의와 예약을 정리하는 온곁그룹의 핵심 프로젝트입니다.
+          </p>
+          <div className="mt-8">
+            <ExternalLink href={OFFICIAL_SITE_URL}>공식 사이트</ExternalLink>
+          </div>
+        </article>
+        <article className="border border-[#e7e5e4] px-6 py-10 md:px-10 md:py-12">
+          <p className="text-4xl font-medium leading-none tracking-tight">02</p>
+          <h2 className="mt-5 text-2xl font-medium tracking-tight md:text-3xl">
+            곁에온 (GYEOTEON)
+          </h2>
+          <p className="mt-5 max-w-2xl text-[#374151]">
+            소중한 사람의 내일이 당황스럽지 않도록 생전 중요 정보와 당부를 미리 정리해 두는 시니어·웰다잉 케어 서비스입니다.
+          </p>
+          <div className="mt-8">
+            <ExternalLink href={GYEOTEON_URL}>공식 사이트</ExternalLink>
+          </div>
+        </article>
+      </div>
     </section>
   );
 }

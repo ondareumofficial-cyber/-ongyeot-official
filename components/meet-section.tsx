@@ -5,9 +5,11 @@ import { MeetCalendar } from "@/components/meet-calendar";
 import {
   FAILURE_MESSAGE,
   MAX_FIELD_LENGTH,
-  MEET_SLOTS,
+  MEET_HOURS_NOTE,
   SUCCESS_MESSAGE,
+  isSlotOpenOnDate,
   meetSlotLabel,
+  slotsForDate,
   type MeetHour,
 } from "@/lib/constants";
 import { formatKoreanDate, todayInSeoul } from "@/lib/dates";
@@ -216,7 +218,16 @@ export function MeetSection() {
 
           <div className="grid gap-14 lg:grid-cols-2">
             <div>
-              <MeetCalendar today={today} selected={meetDate} onSelect={setMeetDate} />
+              <MeetCalendar
+                today={today}
+                selected={meetDate}
+                onSelect={(date) => {
+                  setMeetDate(date);
+                  setMeetTime((current) =>
+                    current && isSlotOpenOnDate(date, current) ? current : "",
+                  );
+                }}
+              />
               {fieldErrors.meetDate ? (
                 <p id="meet-date-error" className="mt-3 text-sm text-[#9f1239]">
                   {fieldErrors.meetDate}
@@ -224,8 +235,9 @@ export function MeetSection() {
               ) : null}
               <fieldset className="mt-8">
                 <legend className="text-sm font-medium">시간</legend>
-                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3" role="radiogroup" aria-label="미팅 시간">
-                  {MEET_SLOTS.map((slot) => {
+                <p className="mt-2 text-sm text-[#4b5563]">{MEET_HOURS_NOTE}</p>
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label="미팅 시간">
+                  {slotsForDate(meetDate).map((slot) => {
                     const checked = meetTime === slot.hour;
                     return (
                       <button
@@ -241,6 +253,9 @@ export function MeetSection() {
                     );
                   })}
                 </div>
+                {meetDate.length === 0 ? (
+                  <p className="mt-3 text-sm text-[#4b5563]">날짜를 선택하면 가능한 시간이 나타납니다.</p>
+                ) : null}
                 {fieldErrors.meetTime ? (
                   <p id="meet-time-error" className="mt-3 text-sm text-[#9f1239]">
                     {fieldErrors.meetTime}

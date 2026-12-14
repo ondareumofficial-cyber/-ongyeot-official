@@ -1,9 +1,12 @@
+import { isRealCalendarDate, isWeekendInSeoul } from "./dates";
+
 export const BRAND_KO = "온곁그룹";
 export const BRAND_EN = "ONGYEOT GROUP";
 
 export const SLOGAN = "현장의 곁을 지키는 기술과 비즈니스를 만듭니다.";
 
-export const OFFICIAL_SITE_URL = "https://ondareum-agency.vercel.app";
+export const OFFICIAL_SITE_URL = "https://ondareum.kr";
+export const GYEOTEON_URL = "https://gyeoteon.ongyeot.kr";
 export const LIVE_DEMO_URL = "https://ondareum-vet-demo-lyart.vercel.app";
 
 export const APPS_SCRIPT_URL_DEFAULT =
@@ -34,18 +37,50 @@ export const TABS = [
 
 export type TabId = (typeof TABS)[number]["id"];
 
-export const MEET_SLOTS = [
-  { hour: "10", label: "오전 10시" },
-  { hour: "14", label: "오후 2시" },
+export const WEEKDAY_MEET_SLOTS = [
   { hour: "16", label: "오후 4시" },
+  { hour: "17", label: "오후 5시" },
+  { hour: "18", label: "오후 6시" },
+  { hour: "19", label: "오후 7시" },
+  { hour: "20", label: "오후 8시" },
 ] as const;
 
-export type MeetHour = (typeof MEET_SLOTS)[number]["hour"];
+export const WEEKEND_MEET_SLOTS = [
+  { hour: "10", label: "오전 10시" },
+  { hour: "11", label: "오전 11시" },
+  { hour: "13", label: "오후 1시" },
+  { hour: "14", label: "오후 2시" },
+  { hour: "15", label: "오후 3시" },
+  { hour: "16", label: "오후 4시" },
+  { hour: "17", label: "오후 5시" },
+  { hour: "18", label: "오후 6시" },
+  { hour: "19", label: "오후 7시" },
+  { hour: "20", label: "오후 8시" },
+] as const;
+
+export type MeetHour = (typeof WEEKEND_MEET_SLOTS)[number]["hour"];
+
+export const WEEKDAY_SLOT_MESSAGE =
+  "평일에는 오후 4시, 5시, 6시, 7시, 8시 중에서 선택해 주세요.";
+
+export const WEEKEND_SLOT_MESSAGE =
+  "주말에는 오전 10시, 오전 11시, 오후 1시, 2시, 3시, 4시, 5시, 6시, 7시, 8시 중에서 선택해 주세요.";
+
+export const UNKNOWN_SLOT_MESSAGE = "선택할 수 없는 시간입니다.";
+
+export const MEET_HOURS_NOTE =
+  "평일은 오후 4시–8시, 주말은 오전 10·11시와 오후 1–8시입니다.";
 
 export const WORK_BADGES = [
   "응답 속도 3초 이내",
   "세팅 시간 10분",
   "관리자 CSV 실시간 추출",
+] as const;
+
+export const GYEOTEON_BADGES = [
+  "어르신 친화 고대비 UI",
+  "기기 내 로컬 보안 정리표",
+  "가족 안심 인계 가이드",
 ] as const;
 
 export const SKILLS = [
@@ -71,9 +106,24 @@ export function isTabId(value: string): value is TabId {
 }
 
 export function isMeetHour(value: string): value is MeetHour {
-  return MEET_SLOTS.some((slot) => slot.hour === value);
+  return WEEKEND_MEET_SLOTS.some((slot) => slot.hour === value);
 }
 
 export function meetSlotLabel(hour: string): string | null {
-  return MEET_SLOTS.find((slot) => slot.hour === hour)?.label ?? null;
+  return (
+    WEEKEND_MEET_SLOTS.find((slot) => slot.hour === hour)?.label ??
+    WEEKDAY_MEET_SLOTS.find((slot) => slot.hour === hour)?.label ??
+    null
+  );
+}
+
+export function slotsForDate(isoDate: string) {
+  if (!isRealCalendarDate(isoDate)) {
+    return [];
+  }
+  return isWeekendInSeoul(isoDate) ? WEEKEND_MEET_SLOTS : WEEKDAY_MEET_SLOTS;
+}
+
+export function isSlotOpenOnDate(isoDate: string, hour: string): boolean {
+  return slotsForDate(isoDate).some((slot) => slot.hour === hour);
 }
