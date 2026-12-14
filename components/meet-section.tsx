@@ -235,7 +235,9 @@ export function MeetSection() {
               ) : null}
               <fieldset className="mt-8">
                 <legend className="text-sm font-medium">시간</legend>
-                <p className="mt-2 text-sm text-[#4b5563]">{MEET_HOURS_NOTE}</p>
+                <p className="mt-3 border border-[#e7e5e4] px-3 py-3 text-sm leading-relaxed text-[#4b5563]">
+                  {MEET_HOURS_NOTE}
+                </p>
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label="미팅 시간">
                   {slotsForDate(meetDate).map((slot) => {
                     const checked = meetTime === slot.hour;

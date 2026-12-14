@@ -40,6 +40,7 @@ export function buildCategory(message: string): string {
 }
 
 export function buildMeetStamp(date: string, hour: string): string {
+  // 24 stays on the selected date. It is the end of that day, not the next midnight.
   return `${date} ${hour}:00`;
 }
 

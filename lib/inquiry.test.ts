@@ -139,16 +139,25 @@ describe("validateMeeting", () => {
     if (!weekdayMorning.ok) {
       assert.equal(
         weekdayMorning.fieldErrors.meetTime,
-        "평일에는 오후 4시, 5시, 6시, 7시, 8시 중에서 선택해 주세요.",
+        "평일에는 오후 4시부터 24:00까지 선택해 주세요.",
       );
     }
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-15", meetTime: "15" }, NOW).ok, false);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-15", meetTime: "24" }, NOW).ok, true);
     assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-13", meetTime: "10" }, NOW).ok, true);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-13", meetTime: "12" }, NOW).ok, true);
     assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-13", meetTime: "13" }, NOW).ok, true);
-    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-13", meetTime: "12" }, NOW).ok, false);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-13", meetTime: "24" }, NOW).ok, true);
     assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-12", meetTime: "11" }, NOW).ok, true);
-    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-14", meetTime: "20" }, NOW).ok, true);
+    assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-14", meetTime: "23" }, NOW).ok, true);
     assert.equal(validateMeeting({ ...validInput, meetDate: "2026-12-14", meetTime: "10" }, NOW).ok, false);
     assert.equal(validateMeeting({ ...validInput, meetTime: "09" }, NOW).ok, false);
+
+    const endOfDay = validateMeeting({ ...validInput, meetDate: "2026-12-15", meetTime: "24" }, NOW);
+    assert.equal(endOfDay.ok, true);
+    if (endOfDay.ok) {
+      assert.equal(buildMeetStamp(endOfDay.data.meetDate, endOfDay.data.meetTime), "2026-12-15 24:00");
+    }
   });
 });
 

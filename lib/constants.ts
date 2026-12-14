@@ -43,11 +43,16 @@ export const WEEKDAY_MEET_SLOTS = [
   { hour: "18", label: "오후 6시" },
   { hour: "19", label: "오후 7시" },
   { hour: "20", label: "오후 8시" },
+  { hour: "21", label: "오후 9시" },
+  { hour: "22", label: "오후 10시" },
+  { hour: "23", label: "오후 11시" },
+  { hour: "24", label: "24:00" },
 ] as const;
 
 export const WEEKEND_MEET_SLOTS = [
   { hour: "10", label: "오전 10시" },
   { hour: "11", label: "오전 11시" },
+  { hour: "12", label: "낮 12시" },
   { hour: "13", label: "오후 1시" },
   { hour: "14", label: "오후 2시" },
   { hour: "15", label: "오후 3시" },
@@ -56,20 +61,24 @@ export const WEEKEND_MEET_SLOTS = [
   { hour: "18", label: "오후 6시" },
   { hour: "19", label: "오후 7시" },
   { hour: "20", label: "오후 8시" },
+  { hour: "21", label: "오후 9시" },
+  { hour: "22", label: "오후 10시" },
+  { hour: "23", label: "오후 11시" },
+  { hour: "24", label: "24:00" },
 ] as const;
 
 export type MeetHour = (typeof WEEKEND_MEET_SLOTS)[number]["hour"];
 
 export const WEEKDAY_SLOT_MESSAGE =
-  "평일에는 오후 4시, 5시, 6시, 7시, 8시 중에서 선택해 주세요.";
+  "평일에는 오후 4시부터 24:00까지 선택해 주세요.";
 
 export const WEEKEND_SLOT_MESSAGE =
-  "주말에는 오전 10시, 오전 11시, 오후 1시, 2시, 3시, 4시, 5시, 6시, 7시, 8시 중에서 선택해 주세요.";
+  "주말에는 오전 10시부터 24:00까지 선택해 주세요.";
 
 export const UNKNOWN_SLOT_MESSAGE = "선택할 수 없는 시간입니다.";
 
 export const MEET_HOURS_NOTE =
-  "평일은 오후 4시–8시, 주말은 오전 10·11시와 오후 1–8시입니다.";
+  "평일은 오후 4시~24시, 주말은 오전 10시~24시까지 미팅 및 온라인 상담이 가능하며, 현장 미팅 일정에 따라 당일 변동 상황이 생길 수 있어 접수 후 일정을 최종 확정해 드립니다.";
 
 export const WORK_BADGES = [
   "응답 속도 3초 이내",
