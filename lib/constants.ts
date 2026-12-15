@@ -7,7 +7,7 @@ export const SLOGAN = "현장의 곁을 지키는 기술과 비즈니스를 만�
 
 export const OFFICIAL_SITE_URL = "https://ondareum.kr";
 export const GYEOTEON_URL = "https://gyeoteon.ongyeot.kr";
-export const LIVE_DEMO_URL = "https://ondareum-vet-demo-lyart.vercel.app";
+export const LIVE_DEMO_URL = "https://demo.ondareum.kr";
 
 export const APPS_SCRIPT_URL_DEFAULT =
   "https://script.google.com/macros/s/AKfycbxU5lLimgT29TudXhRYYYtUvy0Mz01H2vdSpvssjMaOOLNlYQno2vCNv6AdRx5k0qB2/exec";
