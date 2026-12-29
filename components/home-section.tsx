@@ -1,6 +1,6 @@
 import { ExternalLink } from "@/components/external-link";
 import { FieldCards } from "@/components/field-cards";
-import { GYEOTEON_URL, OFFICIAL_SITE_URL, SLOGAN } from "@/lib/constants";
+import { OFFICIAL_SITE_URL, SENIOR_PET_URL, SLOGAN } from "@/lib/constants";
 
 export function HomeSection() {
   return (
@@ -41,13 +41,25 @@ export function HomeSection() {
         <article className="border border-[#e7e5e4] px-6 py-10 md:px-10 md:py-12">
           <p className="text-4xl font-medium leading-none tracking-tight">02</p>
           <h2 className="mt-5 text-2xl font-medium tracking-tight md:text-3xl">
-            곁에온 (GYEOTEON)
+            온다름 아카이브 (ONDAREUM ARCHIVE)
           </h2>
           <p className="mt-5 max-w-2xl text-[#374151]">
-            소중한 사람의 내일이 당황스럽지 않도록 생전 중요 정보와 당부를 미리 정리해 두는 시니어·웰다잉 케어 서비스입니다.
+            1인 가구와 시니어가 생전 중요 기록과 구독·자산 위치를 미리 정리해 두는 온곁그룹의 웰다잉 안심 정리 플랫폼입니다. 소중한 사람의 내일이 당황스럽지 않도록 당부도 함께 남깁니다.
           </p>
           <div className="mt-8">
-            <ExternalLink href={GYEOTEON_URL}>공식 사이트</ExternalLink>
+            <ExternalLink href={OFFICIAL_SITE_URL}>공식 사이트</ExternalLink>
+          </div>
+        </article>
+        <article className="border border-[#e7e5e4] px-6 py-10 md:px-10 md:py-12">
+          <p className="text-4xl font-medium leading-none tracking-tight">03</p>
+          <h2 className="mt-5 text-2xl font-medium tracking-tight md:text-3xl">
+            곁에온 시니어펫 (GYEOTEON SENIOR PET)
+          </h2>
+          <p className="mt-5 max-w-2xl text-[#374151]">
+            퇴원 후 집으로 돌아온 노령 반려동물의 가장 안전한 회복 시간, 곁에온 시니어펫이 함께합니다.
+          </p>
+          <div className="mt-8">
+            <ExternalLink href={SENIOR_PET_URL}>공식 사이트</ExternalLink>
           </div>
         </article>
       </div>

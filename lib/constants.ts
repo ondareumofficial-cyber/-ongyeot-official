@@ -6,7 +6,7 @@ export const BRAND_EN = "ONGYEOT GROUP";
 export const SLOGAN = "현장의 곁을 지키는 기술과 비즈니스를 만듭니다.";
 
 export const OFFICIAL_SITE_URL = "https://ondareum.kr";
-export const GYEOTEON_URL = "https://gyeoteon.ongyeot.kr";
+export const SENIOR_PET_URL = "https://ongyeot.kr";
 export const LIVE_DEMO_URL = "https://demo.ondareum.kr";
 
 export const APPS_SCRIPT_URL_DEFAULT =
@@ -86,10 +86,16 @@ export const WORK_BADGES = [
   "관리자 CSV 실시간 추출",
 ] as const;
 
-export const GYEOTEON_BADGES = [
+export const ARCHIVE_BADGES = [
   "어르신 친화 고대비 UI",
   "기기 내 로컬 보안 정리표",
   "가족 안심 인계 가이드",
+] as const;
+
+export const SENIOR_PET_BADGES = [
+  "노령견·노령묘 방문 돌봄",
+  "퇴원 후 회복 케어",
+  "보호자·수의사 기록 공유",
 ] as const;
 
 export const SKILLS = [
