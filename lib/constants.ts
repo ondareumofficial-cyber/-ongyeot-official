@@ -6,7 +6,8 @@ export const BRAND_EN = "ONGYEOT GROUP";
 export const SLOGAN = "현장의 곁을 지키는 기술과 비즈니스를 만듭니다.";
 
 export const OFFICIAL_SITE_URL = "https://ondareum.kr";
-export const SENIOR_PET_URL = "https://ongyeot.kr";
+export const ARCHIVE_SITE_URL = "https://archive.ondareum.kr";
+export const SENIOR_PET_URL = "https://gyeoteon.ongyeot.kr";
 export const LIVE_DEMO_URL = "https://demo.ondareum.kr";
 
 export const APPS_SCRIPT_URL_DEFAULT =

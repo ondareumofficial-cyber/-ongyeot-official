@@ -1,6 +1,6 @@
 import { ExternalLink } from "@/components/external-link";
 import { FieldCards } from "@/components/field-cards";
-import { OFFICIAL_SITE_URL, SENIOR_PET_URL, SLOGAN } from "@/lib/constants";
+import { ARCHIVE_SITE_URL, OFFICIAL_SITE_URL, SENIOR_PET_URL, SLOGAN } from "@/lib/constants";
 
 export function HomeSection() {
   return (
@@ -47,7 +47,7 @@ export function HomeSection() {
             1인 가구와 시니어가 생전 중요 기록과 구독·자산 위치를 미리 정리해 두는 온곁그룹의 웰다잉 안심 정리 플랫폼입니다. 소중한 사람의 내일이 당황스럽지 않도록 당부도 함께 남깁니다.
           </p>
           <div className="mt-8">
-            <ExternalLink href={OFFICIAL_SITE_URL}>공식 사이트</ExternalLink>
+            <ExternalLink href={ARCHIVE_SITE_URL}>공식 사이트</ExternalLink>
           </div>
         </article>
         <article className="border border-[#e7e5e4] px-6 py-10 md:px-10 md:py-12">

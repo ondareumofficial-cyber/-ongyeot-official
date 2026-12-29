@@ -1,6 +1,7 @@
 import { ExternalLink } from "@/components/external-link";
 import {
   ARCHIVE_BADGES,
+  ARCHIVE_SITE_URL,
   LIVE_DEMO_URL,
   OFFICIAL_SITE_URL,
   SENIOR_PET_BADGES,
@@ -50,7 +51,7 @@ export function WorkSection() {
           ))}
         </ul>
         <div className="mt-10">
-          <ExternalLink href={OFFICIAL_SITE_URL}>공식 사이트</ExternalLink>
+          <ExternalLink href={ARCHIVE_SITE_URL}>공식 사이트</ExternalLink>
         </div>
       </div>
       <div className="mt-20 border-t border-[#e7e5e4] pt-16">
