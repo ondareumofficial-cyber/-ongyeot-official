@@ -22,12 +22,36 @@ const display = Cormorant_Garamond({
   display: "swap",
 });
 
+const SITE_TITLE = "온곁그룹 ONGYEOT GROUP";
+const SHARE_IMAGE_URL = "https://www.ongyeot.kr/og.png";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ongyeot.kr"),
-  title: "온곁그룹 ONGYEOT GROUP",
+  title: SITE_TITLE,
   description: SLOGAN,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SLOGAN,
+    siteName: "온곁그룹",
+    type: "website",
+    locale: "ko_KR",
+    images: [
+      {
+        url: SHARE_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: SITE_TITLE,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SLOGAN,
+    images: [SHARE_IMAGE_URL],
   },
   verification: {
     google: [
@@ -58,6 +82,9 @@ export default function RootLayout({
       className={`${pretendard.variable} ${display.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <meta property="og:url" content="https://www.ongyeot.kr/" />
+      </head>
       <body>
         <Script src="/tab-init.js" strategy="beforeInteractive" />
         {children}
