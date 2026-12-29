@@ -23,8 +23,17 @@ const display = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.ongyeot.kr"),
   title: "온곁그룹 ONGYEOT GROUP",
   description: SLOGAN,
+  alternates: {
+    canonical: "/",
+  },
+  verification: {
+    other: {
+      "naver-site-verification": "116d65dee82ee35b3c454b4ea8b27c439fb08eb3",
+    },
+  },
 };
 
 export const viewport: Viewport = {

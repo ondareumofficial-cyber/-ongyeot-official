@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test lib/inquiry.test.ts lib/logo-bar.test.ts lib/field-cards.test.ts"
+    "test": "node --import tsx --test lib/inquiry.test.ts lib/logo-bar.test.ts lib/field-cards.test.ts lib/seo.test.ts"
   },
   "dependencies": {
     "next": "16.5.3",
